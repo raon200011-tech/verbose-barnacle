@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantumBalance - 3D 화학 반응식 시뮬레이터 퀴즈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header with logo and progress tracking -->
+  <header>
+    <div class="logo-area">
+      <h1>🧬 QuantumBalance</h1>
+      <span>3D Chemical Equation Simulator</span>
+    </div>
+    <div style="width: 250px; display: flex; flex-direction: column; gap: 0.5rem;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary);">
+        <span>진행률</span>
+        <span id="progress-text">0 / 6 완료</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-indicator"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main>
+    <!-- Left Sidebar: Stage selector -->
+    <aside class="sidebar glass-panel">
+      <h2>실험 스테이지 선택</h2>
+      <div class="stage-list" id="stage-list-container">
+        <!-- Stages will be dynamically rendered here -->
+      </div>
+    </aside>
+
+    <!-- Right Content: Simulation viewport -->
+    <section class="simulation-viewport">
+      <!-- Equation balancing controls -->
+      <div class="glass-panel">
+        <div class="screen-header">
+          <h2 style="font-size: 1.2rem; font-weight: 600;">반응식 계수 조정</h2>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);" id="stage-description">반응식의 균형을 맞추세요.</span>
+        </div>
+        
+        <!-- Equation input controls -->
+        <div class="equation-display" id="equation-display-container">
+          <!-- Equation equation controls will be rendered here dynamically -->
+        </div>
+      </div>
+
+      <!-- 3D Visualization workspace -->
+      <div class="visualizer-container glass-panel">
+        <!-- Reactants -->
+        <div class="side-panel" id="reactants-visualizer">
+          <span class="side-title">반응물 (Reactants)</span>
+          <div class="molecule-group" id="reactants-group"></div>
+        </div>
+
+        <!-- Reaction arrow -->
+        <div class="middle-divider">➔</div>
+
+        <!-- Products -->
+        <div class="side-panel" id="products-visualizer">
+          <span class="side-title">생성물 (Products)</span>
+          <div class="molecule-group" id="products-group"></div>
+        </div>
+
+        <!-- Success overlay modal -->
+        <div class="success-overlay" id="success-overlay">
+          <div class="success-icon">✨🏆✨</div>
+          <div class="success-title">반응식 균형 일치!</div>
+          <div class="success-desc">원소의 총 개수가 완벽히 일치하여 화학 반응이 정상적으로 성립되었습니다!</div>
+          <button class="btn-primary" id="next-stage-btn">다음 스테이지로 ➔</button>
+        </div>
+      </div>
+
+      <!-- Real-time metrics and target calculations -->
+      <div class="metrics-panel">
+        <!-- Reactants Element Count -->
+        <div class="metric-card glass-panel">
+          <h3>반응물 원자 수</h3>
+          <div class="balance-list" id="reactants-balance-list">
+            <!-- Dynamically populated element counts -->
+          </div>
+        </div>
+
+        <!-- Products Element Count -->
+        <div class="metric-card glass-panel">
+          <h3>생성물 원자 수</h3>
+          <div class="balance-list" id="products-balance-list">
+            <!-- Dynamically populated element counts -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Action panel -->
+      <div class="action-bar">
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn-primary" id="check-answer-btn">정답 확인</button>
+          <button class="btn-primary" id="reset-coeff-btn" style="background: rgba(255, 255, 255, 0.05); color: var(--text-primary); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none;">
+            계수 초기화
+          </button>
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-secondary); text-align: right;">
+          반응물과 생성물의 계수를 조절한 뒤 [정답 확인] 버튼을 누르세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
